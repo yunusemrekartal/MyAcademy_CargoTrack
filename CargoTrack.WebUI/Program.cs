@@ -1,9 +1,11 @@
 using CargoTrack.Business;
 using CargoTrack.Business.Services.Abouts;
 using CargoTrack.Business.Services.Branches;
+using CargoTrack.Business.Services.Cities;
 using CargoTrack.DataAccess.Context;
 using CargoTrack.DataAccess.Repositories.Abouts;
 using CargoTrack.DataAccess.Repositories.Branches;
+using CargoTrack.DataAccess.Repositories.Cities;
 using CargoTrack.Entity.Entities;
 using FluentValidation;
 using FluentValidation.AspNetCore;
@@ -12,11 +14,16 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+//Repositories
 builder.Services.AddScoped<IAboutRepository, AboutRepository>();
 builder.Services.AddScoped<IBranchRepository, BranchRepository>();
+builder.Services.AddScoped<ICityRepository, CityRepository>();
 
+//Services
 builder.Services.AddScoped<IAboutService, AboutService>();
 builder.Services.AddScoped<IBranchService, BranchService>();
+builder.Services.AddScoped<ICityService, CityService>();
 
 
 // identity
