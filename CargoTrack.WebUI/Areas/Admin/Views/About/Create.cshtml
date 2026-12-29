@@ -1,0 +1,19 @@
+﻿@model CreateAboutDto
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h3>Yeni Hakkımızda Oluştur</h3>
+<form method="post">
+    <label>Başlık</label>
+    <input class="form-control" asp-for="Title"/>
+    <span class="text-danger" asp-validation-for="Title"></span>
+    <br />
+    <label>Açıklama</label>
+    <input class="form-control" asp-for="Description" />
+    <span class="text-danger" asp-validation-for="Description"></span>
+    <br /><label>Görsel Url</label>
+    <input class="form-control" asp-for="ImageUrl" />
+    <span class="text-danger" asp-validation-for="ImageUrl"></span>
+    <br />
+    <button class="btn btn-dark">Oluştur</button>
+</form>
