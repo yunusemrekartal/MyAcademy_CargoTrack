@@ -1,0 +1,29 @@
+﻿@model List<ResultBranchDto>
+@{
+    int count = 0;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h3>Şubelerimiz</h3>
+<table class="table table-bordered align-middle">
+    <tr>
+        <th>#</th>
+        <th>Ad</th>
+        <th>Şehir</th>
+        <th>İşlemler</th>
+    </tr>
+    @foreach (var branch in Model)
+    {
+        count++;
+        <tr>
+            <td>@count</td>
+            <td>@branch.Name</td>
+            <td>@branch.City.Name</td>
+            <td>
+                <a href="/Admin/Branch/Delete/@branch.Id" class="btn btn-danger">Sil</a>
+                <a href="/Admin/Branch/Update/@branch.Id" class="btn btn-info">Güncelle</a>
+            </td>
+        </tr>
+    }
+</table>
+
+<a class="btn btn-dark" href="/Admin/Branch/Create">Yeni Şube Oluştur</a>

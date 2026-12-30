@@ -1,11 +1,13 @@
 ﻿using CargoTrack.Business.Services.Branches;
 using CargoTrack.Business.Services.Cities;
 using CargoTrack.DTO.DTOs.BranchDTOs;
+using CargoTrack.WebUI.Const;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace CargoTrack.WebUI.Areas.Admin.Controllers
 {
+    [Area(Area.Admin)]
     public class BranchController(IBranchService _branchService,
                                   ICityService _cityService) : Controller
     {

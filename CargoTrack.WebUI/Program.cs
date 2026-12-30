@@ -65,44 +65,44 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 // Seed Data Başlangıç
-using (var scope = app.Services.CreateScope())
-{
-    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>(); // AppDbContext adını kendi DbContext sınıfınızla değiştirin
+//using (var scope = app.Services.CreateScope())
+//{
+//    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>(); // AppDbContext adını kendi DbContext sınıfınızla değiştirin
 
-    // Veritabanı yoksa oluşturur ve bekleyen migration'ları uygular (isteğe bağlı)
-    await context.Database.MigrateAsync();
+//    // Veritabanı yoksa oluşturur ve bekleyen migration'ları uygular (isteğe bağlı)
+//    await context.Database.MigrateAsync();
 
-    // Eğer Cities tablosu boşsa verileri ekle
-    if (!context.Cities.Any())
-    {
-        var cities = new List<City>
-        {
-            new City { Id = Guid.NewGuid(), Name = "İstanbul" },
-            new City { Id = Guid.NewGuid(), Name = "Ankara" },
-            new City { Id = Guid.NewGuid(), Name = "İzmir" },
-            new City { Id = Guid.NewGuid(), Name = "Bursa" },
-            new City { Id = Guid.NewGuid(), Name = "Antalya" },
-            new City { Id = Guid.NewGuid(), Name = "Adana" },
-            new City { Id = Guid.NewGuid(), Name = "Konya" },
-            new City { Id = Guid.NewGuid(), Name = "Şanlıurfa" },
-            new City { Id = Guid.NewGuid(), Name = "Gaziantep" },
-            new City { Id = Guid.NewGuid(), Name = "Kocaeli" },
-            new City { Id = Guid.NewGuid(), Name = "Mersin" },
-            new City { Id = Guid.NewGuid(), Name = "Diyarbakır" },
-            new City { Id = Guid.NewGuid(), Name = "Hatay" },
-            new City { Id = Guid.NewGuid(), Name = "Manisa" },
-            new City { Id = Guid.NewGuid(), Name = "Kayseri" },
-            new City { Id = Guid.NewGuid(), Name = "Samsun" },
-            new City { Id = Guid.NewGuid(), Name = "Balıkesir" },
-            new City { Id = Guid.NewGuid(), Name = "Kahramanmaraş" },
-            new City { Id = Guid.NewGuid(), Name = "Van" },
-            new City { Id = Guid.NewGuid(), Name = "Aydın" }
-        };
+//    // Eğer Cities tablosu boşsa verileri ekle
+//    if (!context.Cities.Any())
+//    {
+//        var cities = new List<City>
+//        {
+//            new City { Id = Guid.NewGuid(), Name = "İstanbul" },
+//            new City { Id = Guid.NewGuid(), Name = "Ankara" },
+//            new City { Id = Guid.NewGuid(), Name = "İzmir" },
+//            new City { Id = Guid.NewGuid(), Name = "Bursa" },
+//            new City { Id = Guid.NewGuid(), Name = "Antalya" },
+//            new City { Id = Guid.NewGuid(), Name = "Adana" },
+//            new City { Id = Guid.NewGuid(), Name = "Konya" },
+//            new City { Id = Guid.NewGuid(), Name = "Şanlıurfa" },
+//            new City { Id = Guid.NewGuid(), Name = "Gaziantep" },
+//            new City { Id = Guid.NewGuid(), Name = "Kocaeli" },
+//            new City { Id = Guid.NewGuid(), Name = "Mersin" },
+//            new City { Id = Guid.NewGuid(), Name = "Diyarbakır" },
+//            new City { Id = Guid.NewGuid(), Name = "Hatay" },
+//            new City { Id = Guid.NewGuid(), Name = "Manisa" },
+//            new City { Id = Guid.NewGuid(), Name = "Kayseri" },
+//            new City { Id = Guid.NewGuid(), Name = "Samsun" },
+//            new City { Id = Guid.NewGuid(), Name = "Balıkesir" },
+//            new City { Id = Guid.NewGuid(), Name = "Kahramanmaraş" },
+//            new City { Id = Guid.NewGuid(), Name = "Van" },
+//            new City { Id = Guid.NewGuid(), Name = "Aydın" }
+//        };
 
-        await context.Cities.AddRangeAsync(cities);
-        await context.SaveChangesAsync();
-    }
-}
-// Seed Data Bitiş
+//        await context.Cities.AddRangeAsync(cities);
+//        await context.SaveChangesAsync();
+//    }
+//}
+//// Seed Data Bitiş
 
 app.Run();

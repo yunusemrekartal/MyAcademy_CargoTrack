@@ -1,0 +1,17 @@
+﻿@model UpdateBranchDto
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h3>Şube Güncelle</h3>
+<form method="post">
+    <label>Ad</label>
+    <input class="form-control" asp-for="Name" />
+    <span class="text-danger" asp-validation-for="Name"></span>
+    <br />
+    <label>Şehir</label>
+    <select asp-for="CityId" asp-items="ViewBag.cities" class="form-select">
+        <option disabled selected value="">Kategori Seçiniz</option>
+    </select>
+    <span class="text-danger" asp-validation-for="CityId"></span>
+    <button class="btn btn-dark">Güncelle</button>
+</form>
