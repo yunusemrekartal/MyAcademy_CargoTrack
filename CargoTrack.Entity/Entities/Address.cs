@@ -14,6 +14,6 @@ namespace CargoTrack.Entity.Entities
         public string District { get; set; }
         public string FullAddress { get; set; }
         public Guid UserId { get; set; }
-        public AppUser User { get; set; }
+        public virtual AppUser User { get; set; }
     }
 }

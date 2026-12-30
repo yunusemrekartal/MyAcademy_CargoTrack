@@ -1,12 +1,66 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using CargoTrack.Business.Services.Branches;
+using CargoTrack.Business.Services.Cities;
+using CargoTrack.DTO.DTOs.BranchDTOs;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace CargoTrack.WebUI.Areas.Admin.Controllers
 {
-    public class BranchController : Controller
+    public class BranchController(IBranchService _branchService,
+                                  ICityService _cityService) : Controller
     {
-        public IActionResult Index()
+        private async Task GetCitiesAsync()
         {
+            var cities = await _cityService.GetAllAsync();
+            ViewBag.cities = (from city in cities
+                              select new SelectListItem
+                              {
+                                  Text = city.Name,
+                                  Value = city.Id.ToString()
+                              }).ToList();
+        }
+        public async Task<IActionResult> Index()
+        {
+            var branches = await _branchService.GetAllAsync();
+            return View(branches);
+        }
+        public async Task<IActionResult> Create()
+        {
+            await GetCitiesAsync();
             return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateBranchDto createBranchDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                await GetCitiesAsync();
+                return View(createBranchDto);
+            }
+            await _branchService.CreateAsync(createBranchDto);
+            return RedirectToAction("Index");
+        }
+        public async Task<IActionResult> Update(Guid id)
+        {
+            await GetCitiesAsync();
+            var branch = await _branchService.GetByIdAsync(id);
+            return View(branch);
+        }
+        [HttpPost]
+        public async Task<IActionResult> Update(UpdateBranchDto updateBranchDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                await GetCitiesAsync();
+                return View();
+            }
+            await _branchService.UpdateAsync(updateBranchDto);
+            return RedirectToAction("Index");
+        }
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            await _branchService.DeleteAsync(id);
+            return RedirectToAction("Index");
         }
     }
 }

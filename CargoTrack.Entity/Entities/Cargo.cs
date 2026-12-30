@@ -19,10 +19,10 @@ namespace CargoTrack.Entity.Entities
         public Guid DestinationBranchId { get; set; }      // Varış Şube Id
 
         // Navigation Properties
-        public AppUser Sender { get; set; }
-        public AppUser Receiver { get; set; }
-        public Branch OriginBranch { get; set; }         // Çıkış Şube
-        public Branch DestinationBranch { get; set; }    // Varış Şube
+        public virtual AppUser Sender { get; set; }
+        public virtual AppUser Receiver { get; set; }
+        public virtual Branch OriginBranch { get; set; }         // Çıkış Şube
+        public virtual Branch DestinationBranch { get; set; }    // Varış Şube
 
     }
 }
