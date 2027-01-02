@@ -1,11 +1,11 @@
 ﻿using CargoTrack.Business.Services.Abouts;
 using CargoTrack.DTO.DTOs.AboutDTOs;
-using CargoTrack.WebUI.Const;
+using CargoTrack.Entity.Const;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CargoTrack.WebUI.Areas.Admin.Controllers
 {
-    [Area(Area.Admin)]
+    [Area(AreasConst.Admin)]
     public class AboutController(IAboutService _aboutService) : Controller
     {
         public async Task<IActionResult> Index()
